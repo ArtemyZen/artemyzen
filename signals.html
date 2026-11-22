@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hidden Zen Signals — Artemy Zen</title><meta name="description" content="A playable sound experiment by Artemy Zen." />
+<meta name="theme-color" content="#080b11" />
+<link rel="icon" type="image/png" href="assets/favicon.png" />
+<link rel="apple-touch-icon" href="assets/favicon.png" />
+<link rel="stylesheet" href="base.css" /><link rel="stylesheet" href="vhs.css" /><link rel="stylesheet" href="site.css" />
+<script src="site.js" defer></script><script src="signals.js" defer></script>
+</head><body class="work-page">
+<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="index.html" aria-label="About Artemy Zen"><img src="assets/az-mark.png" alt="" width="52" height="52" /><span>ARTEMY ZEN</span></a><a class="header-contact" href="index.html#contact">Contact ↗</a></div></header>
+<div class="section-switcher"><p class="switcher-label">Explore</p><nav class="site-nav" aria-label="Main navigation"><a href="index.html"><span class="nav-number">00</span><span>About me</span><span class="nav-arrow" aria-hidden="true">↗</span></a><a href="games.html" aria-current="page"><span class="nav-number">01</span><span>Games</span><span class="nav-arrow" aria-hidden="true">↗</span></a><a href="digital-art.html"><span class="nav-number">02</span><span>Digital Art</span><span class="nav-arrow" aria-hidden="true">↗</span></a><a href="music.html"><span class="nav-number">03</span><span>Music</span><span class="nav-arrow" aria-hidden="true">↗</span></a><a href="sound-tools.html"><span class="nav-number">04</span><span>Sound & Tools</span><span class="nav-arrow" aria-hidden="true">↗</span></a></nav></div>
+<main class="site-main" id="main"><a class="back-link" href="games.html">← Back to Games</a><section class="panel section signal-game" id="signal-game">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Playable experiment</div>
+            <h1 class="page-title">Hidden Zen Signals</h1>
+          </div>
+          <p class="section-desc">Click the screen to send out a wave and detect the signal. Strengthen the transmission and uncover the lost messages of a research ship crew that disappeared several months ago after crossing into an unknown space.</p>
+        </div>
+
+        <div class="game-shell">
+          <div class="game-left">
+            <div class="quality-meter" aria-label="Signal Detection Quality">
+              <div class="quality-tuner" aria-hidden="true">
+                <div class="quality-label">Signal Detection Quality</div>
+                <div class="quality-scale" id="signalQualityScale"></div>
+                <div class="quality-needle" id="signalQualityNeedle"></div>
+              </div>
+            </div>
+
+            <div class="game-screen" id="signalGameScreen" aria-label="Hidden Zen Signals game area">
+              <canvas id="signalCanvas"></canvas>
+              <div class="signal-message" id="signalMessage" aria-live="polite"></div>
+              <div class="game-help">tap / click to transmit wave</div>
+            </div>
+          </div>
+
+          <aside class="game-panel" aria-label="Game stats">
+            <div class="game-stat">
+              <div class="game-label">score</div>
+              <div class="game-value" id="signalScore">0</div>
+            </div>
+
+            <div class="game-stat">
+              <div class="game-label">signals</div>
+              <div class="game-value" id="signalCount">0</div>
+              <p class="game-small" id="waveInfo">Tap sends a wave upward. Buy upgrades with captured signals.</p>
+            </div>
+
+            <div class="game-upgrades">
+              <div class="game-label">modifiers</div>
+              <div class="upgrade-list">
+                <button class="upgrade-row" type="button" data-upgrade="auto"><span>Auto Wave</span><span class="upgrade-progress" aria-label="Auto Wave progress"></span><span class="upgrade-cost">Cost 35</span><span>Launches homing waves from random positions. Upgrades launch them more often.</span></button>
+                <button class="upgrade-row" type="button" data-upgrade="range"><span>Range</span><span class="upgrade-progress" aria-label="Range progress"></span><span class="upgrade-cost">Cost 8</span><span>All waves travel farther before fading out.</span></button>
+                <button class="upgrade-row" type="button" data-upgrade="spread"><span>Spread</span><span class="upgrade-progress" aria-label="Spread progress"></span><span class="upgrade-cost">Cost 12</span><span>Adds directions step by step: forward, back, right, left and diagonals.</span></button>
+                <button class="upgrade-row" type="button" data-upgrade="echo"><span>Signal Echo</span><span class="upgrade-progress" aria-label="Signal Echo progress"></span><span class="upgrade-cost">Cost 22</span><span>Captured signals release extra waves from their position.</span></button>
+                <button class="upgrade-row" type="button" data-upgrade="chain"><span>Echo Chain</span><span class="upgrade-progress" aria-label="Echo Chain progress"></span><span class="upgrade-cost">Locked</span><span>Echo waves can continue the chain reaction deeper.</span></button>
+              </div>
+            </div>
+
+            <button class="game-reset" id="signalReset" type="button">reset signal</button>
+          </aside>
+        </div>
+
+        <div class="signal-log" aria-label="Found signal log">
+          <div class="signal-log-title">transmission log</div>
+          <div class="signal-log-list" id="signalLog">
+            <div class="signal-log-empty">No transmissions received yet.</div>
+          </div>
+        </div>
+      </section></main><footer class="site-footer"><a class="footer-brand" href="index.html"><img src="assets/az-mark.png" width="40" height="40" alt="" />Artemy Zen</a><span>Belgrade, Serbia</span><a href="https://t.me/Artemy_Zen" target="_blank" rel="noopener noreferrer">Get in touch ↗</a></footer>
+</body></html>
