@@ -19,13 +19,13 @@
     });
     return library;
   }
-  document.querySelectorAll('#games .project-card').forEach(card => {
+  document.querySelectorAll('#games .project-card, [data-project-trailer]').forEach(card => {
     const link = card.querySelector('a[href*="store.steampowered.com/app/"]');
-    const appId = link?.href.match(/\/app\/(\d+)/)?.[1];
+    const appId = card.dataset.projectTrailer || link?.href.match(/\/app\/(\d+)/)?.[1];
     if (!trailers[appId]) return;
     const media = card.querySelector('.project-media');
     const cover = media.querySelector('img');
-    const title = card.querySelector('h4').textContent;
+    const title = card.dataset.trailerTitle || card.querySelector('h4').textContent;
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'trailer-trigger';
@@ -67,7 +67,7 @@
         video.play().catch(() => { status.hidden = false; status.textContent = 'Press play to start the trailer.'; });
       };
       timer = setTimeout(fail, 25000);
-      const src = base + trailers[appId] + 'hls_264_master.m3u8';
+      const src = card.dataset.trailerSrc || base + trailers[appId] + 'hls_264_master.m3u8';
       try {
         if (video.canPlayType('application/vnd.apple.mpegurl')) {
           video.addEventListener('loadedmetadata', start, {once:true});

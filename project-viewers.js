@@ -3,6 +3,8 @@
   document.querySelectorAll('[data-viewer]').forEach(root => {
     const slides = [...root.querySelectorAll('.viewer-slide')];
     const auto = root.hasAttribute('data-autoplay');
+    const itemLabel = root.dataset.itemLabel || (auto ? 'photograph' : 'catalogue page');
+    const thumbnailBase = root.dataset.thumbnailBase || 'assets/ti-si-boja/thumbnails';
     const previous = root.querySelector('[data-prev]');
     const next = root.querySelector('[data-next]');
     const play = root.querySelector('[data-play]');
@@ -26,9 +28,9 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'viewer-thumbnail';
-      button.setAttribute('aria-label', `Show ${auto ? 'photograph' : 'catalogue page'} ${i + 1}`);
+      button.setAttribute('aria-label', `Show ${itemLabel} ${i + 1}`);
       const image = document.createElement('img');
-      image.src = `assets/ti-si-boja/thumbnails/${name}.webp`;
+      image.src = `${thumbnailBase}/${name}.webp`;
       image.alt = '';
       // All thumbnail files together are small; avoid blank previews in clipped strips.
       image.loading = 'eager';
@@ -100,7 +102,8 @@
       if (manual) {
         paused = true;
         explicitPlay = false;
-        announcement.textContent = `${auto ? 'Photograph' : 'Page'} ${index + 1} of ${slides.length}`;
+        const label = auto ? itemLabel[0].toUpperCase() + itemLabel.slice(1) : 'Page';
+        announcement.textContent = `${label} ${index + 1} of ${slides.length}`;
       }
       updatePlayback();
     }
