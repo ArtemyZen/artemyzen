@@ -1,0 +1,28 @@
+/* Page-specific additions. Shared layouts, artwork imagery and viewer animations stay unchanged. */
+.exhibition-visit{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px;margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line);font:11px/1.7 'Space Grotesk',sans-serif;color:var(--muted)}
+.exhibition-visit p{margin:0;flex:1}
+.exhibition-visit>a{color:var(--accent);text-decoration:none}
+.exhibition-visit>a:hover{text-decoration:underline;text-underline-offset:4px}
+.exhibition-status{color:var(--text);white-space:nowrap}
+.exhibition-status::before{content:'';display:inline-block;width:5px;height:5px;margin-right:9px;border-radius:50%;background:#899492;vertical-align:2px}
+.exhibition-status[data-state=current]::before{background:#b0c7b7}
+.project-press,.project-credits{border-top:1px solid var(--line);padding-top:38px}
+.press-entry{padding:24px 0;border-bottom:1px solid var(--line);max-width:900px}
+.press-meta{display:flex;flex-wrap:wrap;gap:8px 25px;color:var(--muted);font:11px/1.7 'Space Grotesk',sans-serif}
+.project-press .press-entry h3{font:400 23px/1.45 'Space Grotesk',sans-serif;letter-spacing:-.45px;text-transform:none;margin:15px 0 10px}
+.press-entry h3 a{color:var(--text);text-decoration:none}
+.press-entry h3 a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.press-entry h3 span{font-size:17px;color:var(--accent);white-space:nowrap}
+.press-entry>p{font:11px/1.7 'Space Grotesk',sans-serif;color:var(--muted);margin:0}
+.credits-list{max-width:900px;margin:30px 0 0}
+.credits-list>div{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,1.6fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font:13px/1.8 'Space Grotesk',sans-serif}
+.credits-list dt{color:var(--muted)}
+.credits-list dd{margin:0;color:var(--text)}
+.acknowledgements{max-width:760px;margin-top:32px}
+.acknowledgements h3{font:400 15px/1.6 'Space Grotesk',sans-serif;letter-spacing:0;text-transform:none;margin:0 0 15px}
+.acknowledgements p,.project-enquiry .enquiry-description{font-size:14px;line-height:1.85;color:var(--muted);margin:0 0 16px}
+.project-enquiry .enquiry-description{max-width:680px;margin-bottom:24px}
+.project-enquiry .enquiry-email{display:block;width:fit-content;max-width:100%;font:400 clamp(21px,3vw,32px)/1.5 'Space Grotesk',sans-serif;letter-spacing:-.6px;color:var(--text);text-decoration:none;border-bottom:1px solid #abbcbd66;margin-bottom:24px;overflow-wrap:anywhere}
+.project-enquiry .enquiry-email:hover{color:var(--accent);border-color:var(--accent)}
+.visitor-film video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0d0e0f}
+@media(max-width:650px){.exhibition-visit{display:block;margin-bottom:22px}.exhibition-visit p{margin:8px 0 3px}.project-press,.project-credits{padding-top:28px}.project-press .press-entry h3{font-size:20px}.credits-list>div{grid-template-columns:minmax(100px,1fr) minmax(0,1.3fr);gap:16px;font-size:12px}.acknowledgements p,.project-enquiry .enquiry-description{font-size:14px}}
