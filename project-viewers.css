@@ -1,6 +1,7 @@
 .media-viewer{min-width:0;background:#101213;outline-offset:5px}
 .exhibition-gallery.media-viewer{display:block}
 .viewer-stage{position:relative;aspect-ratio:16/10;overflow:hidden;touch-action:pan-y}
+.exhibition-gallery:not(:fullscreen) .viewer-stage{aspect-ratio:auto;height:clamp(160px,calc(100svh - 310px),540px)}
 .media-viewer .viewer-slide{margin:0;width:100%;height:100%}
 .media-viewer .viewer-slide[hidden]{display:none!important}
 .media-viewer .viewer-slide a{display:block;width:100%;height:100%}
@@ -40,3 +41,4 @@
 @media(max-width:800px){.materials-grid{grid-template-columns:1fr;gap:36px}.poster-card img{max-height:520px}.viewer-stage{aspect-ratio:4/3}.viewer-controls{gap:6px;padding:10px}.viewer-controls button{padding:10px}.viewer-controls [data-fullscreen]{margin-left:0}.media-viewer:fullscreen{padding:8px}}
 @media(max-width:600px){.viewer-thumbnails{grid-template-columns:25px minmax(0,1fr) 25px;gap:5px;padding:12px 6px}.thumbnail-track{gap:5px}.viewer-thumbnail{flex-basis:calc((100% - 25px)/6);padding:2px;border-radius:2px}.viewer-thumbnail>span{font-size:7px;left:2px;bottom:3px;padding:1px 2px}.thumbnail-arrow{width:25px;height:44px;font-size:18px}}
 @media(prefers-reduced-motion:reduce){.viewer-thumbnail,.viewer-thumbnail img,.thumbnail-arrow{transition:none}.viewer-thumbnail:hover img{transform:none}}
+@media(max-width:600px){.exhibition-gallery:not(:fullscreen) .viewer-stage{height:min(48svh,340px)}}

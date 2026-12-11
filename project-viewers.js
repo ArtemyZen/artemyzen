@@ -30,7 +30,8 @@
       const image = document.createElement('img');
       image.src = `assets/ti-si-boja/thumbnails/${name}.webp`;
       image.alt = '';
-      image.loading = 'lazy';
+      // All thumbnail files together are small; avoid blank previews in clipped strips.
+      image.loading = 'eager';
       image.decoding = 'async';
       const number = document.createElement('span');
       number.textContent = String(i + 1).padStart(2, '0');
@@ -50,6 +51,8 @@
     new ResizeObserver(() => moveThumbnails(thumbnailStart, true)).observe(thumbWindow);
     const load = slide => {
       const img = slide.querySelector('img');
+      // Only selected slides are requested, but their load must not depend on lazy heuristics.
+      img.loading = 'eager';
       if (img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src;
     };
     function updatePlayback() {
