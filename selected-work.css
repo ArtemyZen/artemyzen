@@ -1,0 +1,32 @@
+/* Homepage only — image-led links to selected projects. */
+.home-page .selected-work{padding:0 0 70px}
+.home-page .selected-work>h2{margin:0 0 30px;font:400 clamp(30px,3vw,40px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-1px;text-transform:none}
+.selected-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
+.selected-project{display:flex;flex-direction:column;min-width:0;border-top:1px solid #bec7c355;padding-top:24px}
+.selected-project-image{display:block;aspect-ratio:1539/1022;overflow:hidden;background:#101213}
+.selected-project-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.selected-project-keyart img{object-fit:contain}
+.selected-project-image:hover img{transform:scale(1.025)}
+.selected-exhibition-cover{position:relative;isolation:isolate;container-type:inline-size;color:var(--text);text-decoration:none}
+.selected-exhibition-cover::after{content:'';position:absolute;inset:32% 0 0;background:linear-gradient(transparent,#101214ed);z-index:0;pointer-events:none}
+.selected-exhibition-cover .selected-exhibition-photo{object-fit:contain}
+.selected-exhibition-copy{position:absolute;right:3%;bottom:4%;width:38%;z-index:1}
+.selected-exhibition-copy p{margin:0;font-family:'Space Grotesk',sans-serif}
+.selected-exhibition-author{font-size:2cqw;line-height:1.4;letter-spacing:.06em;margin-bottom:1.3cqw!important}
+.selected-exhibition-title{font-size:5.2cqw;line-height:1.05;letter-spacing:-.055em}
+.selected-exhibition-subtitle{font-size:2.1cqw;line-height:1.5;margin:1.4cqw 0 2.5cqw!important;color:#d2d5cf}
+.selected-exhibition-lockup{display:flex;align-items:center;gap:2cqw}
+.selected-exhibition-lockup img{flex:0 0 7cqw;width:7cqw;height:auto;object-fit:contain}
+.selected-exhibition-lockup p{font-size:1.45cqw;line-height:1.65;color:#d0d3ce}
+.selected-exhibition-lockup strong{font-weight:500;color:#fff}
+.selected-exhibition-cover:hover .selected-exhibition-lockup img{transform:none}
+.selected-project-category{margin:22px 0 10px;font:11px/1.7 'Space Grotesk',sans-serif;color:var(--muted)}
+.selected-project h3{margin:0;font:400 clamp(27px,2.8vw,38px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-1px;text-transform:none}
+.selected-project h3 a{color:var(--text);text-decoration:none}
+.selected-project-description{margin:17px 0 24px;font:15px/1.8 'Space Grotesk',sans-serif;color:var(--muted);max-width:48ch}
+.selected-project-link{align-self:flex-start;display:inline-flex;gap:30px;margin-top:auto;padding:10px 0;border-bottom:1px solid #abbcbd66;font:14px/1.7 'Space Grotesk',sans-serif;color:var(--accent);text-decoration:none}
+.selected-project-link:hover{color:var(--text);border-color:var(--text)}
+.selected-project a:focus-visible{outline:1px solid var(--accent);outline-offset:5px}
+@media(max-width:1100px){.selected-work-grid{gap:30px}}
+@media(max-width:700px){.selected-work-grid{grid-template-columns:1fr;gap:42px}.home-page .selected-work{padding-bottom:45px}.selected-project h3{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.selected-project-image img{transition:none}.selected-project-image:hover img{transform:none}}
