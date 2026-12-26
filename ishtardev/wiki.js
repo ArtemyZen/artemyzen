@@ -16,11 +16,19 @@ const paths=[
 const icon=i=>'<svg viewBox="0 0 40 40" aria-hidden="true"><path d="'+paths[i]+'"/></svg>'
 const num=i=>String(i).padStart(2,'0'),href=i=>people[i][0]+'.html',id=people.findIndex(p=>location.pathname.endsWith('/'+p[0]+'.html'))
 const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const link=(i,extra='')=>'<a class="row" href="'+href(i)+'"><small>'+num(i+1)+'</small>'+icon(i)+'<strong>'+people[i][1]+'</strong><span>'+people[i][2]+'</span><b>→</b></a>'
+function staffMedia(i){
+ const [slug,name]=people[i],file='media/'+slug
+ const caption=(i===0||i===5?'Сцена':'Мини-игра')+' · '+materialScenes[i]
+ return '<div class="staffMedia"><figure><a class="zoom" href="'+file+'.jpg" aria-label="Увеличить портрет · '+name+'"><img src="'+file+'.jpg" alt="'+name+' · 3D-модель"><b>⤢</b></a><figcaption>Внешний вид</figcaption></figure><figure><video controls playsinline preload="none" poster="'+file+'-still.jpg" src="'+file+'.webm" aria-label="'+name+' · '+caption+'"></video><figcaption>'+caption+'</figcaption></figure></div>'
+}
+function staffEntry(i){
+ const [slug,name,role]=people[i]
+ return '<section class="staffEntry"><a href="'+href(i)+'"><small>'+num(i+1)+'　/　'+role+'</small><strong>'+name+' →</strong></a>'+staffMedia(i)+'</section>'
+}
 const header='<header><div><a class="brand" href="index.html"><i>И</i> ISHTAR WIKI</a><small>Внутренний архив</small><button id="find">⌕　Поиск по архиву <kbd>/</kbd></button></div></header>'
 const homeLink='<a href="index.html">Главная</a>'
 const characterLink='<a href="characters.html">Персонажи</a>'
-const crumbs='<nav>'+homeLink+'　/　'+characterLink+'　/　<a href="staff.html">Работники отеля</a></nav>'
+const crumbs='<nav>'+homeLink+'　/　'+characterLink+'　/　<a href="staff.html">Персонал отеля</a></nav>'
 const directory=(url,title,subtitle,path,number='01')=>'<div class="list"><a class="row" href="'+url+'"><small>'+number+'</small><svg viewBox="0 0 40 40" aria-hidden="true"><path d="'+path+'"/></svg><strong>'+title+'</strong><span>'+subtitle+'</span><b>→</b></a></div>'
 let html=''
 const isMaterials=location.pathname.endsWith('/materials.html')
@@ -89,16 +97,16 @@ function aboutPage(){
 }
 if(location.pathname.endsWith('/about.html')){html=aboutPage()}else if(isMaterials){html=materialPage()}else if(id<0&&!location.pathname.endsWith('/staff.html')){
  if(location.pathname.endsWith('/characters.html')){
- html='<nav>'+homeLink+'　/　Персонажи</nav><section class="hero"><small>Раздел 02</small><h1>Персонажи</h1><p>Группы персонажей</p></section>'+directory('staff.html','Работники отеля',people.length+' личных дел',paths[5])
+ html='<nav>'+homeLink+'　/　Персонажи</nav><section class="hero"><small>Раздел 02</small><h1>Персонажи</h1><p>Группы персонажей</p></section>'+directory('staff.html','Персонал отеля',people.length+' личных дел',paths[5])
  }else{
- html='<section class="hero"><small>Библия игры</small><h1>Hotel Ishtar</h1><p>The Elevator</p></section><h2>Разделы</h2>'+directory('about.html','Об игре','Сюжет, механики и атмосфера','M5 7q8-3 15 2 7-5 15-2v26q-8-3-15 1-7-4-15-1z M20 9v25 M9 13h7M9 18h7M24 13h7M24 18h7','01')+directory('characters.html','Персонажи','Работники отеля','M20 5a6 6 0 1 0 .01 0M8 34v-5a12 10 0 0 1 24 0v5zM10 9a5 5 0 0 0 0 10M30 9a5 5 0 0 1 0 10M10 21q-8 0-8 10h6M30 21q8 0 8 10h-6','02')+directory('materials.html','Материалы','Модели, текстуры и видео','M4 7h32v26H4z M4 26l10-10 8 8 5-5 9 9 M26 11a3 3 0 1 0 .01 0','03')
+ html='<section class="hero"><small>Библия игры</small><h1>Hotel Ishtar</h1><p>The Elevator</p></section><h2>Разделы</h2>'+directory('about.html','Об игре','Сюжет, механики и атмосфера','M5 7q8-3 15 2 7-5 15-2v26q-8-3-15 1-7-4-15-1z M20 9v25 M9 13h7M9 18h7M24 13h7M24 18h7','01')+directory('characters.html','Персонажи','Персонал отеля','M20 5a6 6 0 1 0 .01 0M8 34v-5a12 10 0 0 1 24 0v5zM10 9a5 5 0 0 0 0 10M30 9a5 5 0 0 1 0 10M10 21q-8 0-8 10h6M30 21q8 0 8 10h-6','02')+directory('materials.html','Материалы','Модели, текстуры и видео','M4 7h32v26H4z M4 26l10-10 8 8 5-5 9 9 M26 11a3 3 0 1 0 .01 0','03')
  }
 }else if(id<0){
-html='<nav>'+homeLink+'　/　'+characterLink+'</nav><section class="hero"><small>Раздел 02　 /　 Персонажи</small><h1 id="staff">Работники отеля</h1><p>Гостиница «Иштар»　 ·　 Личные дела</p></section><div class="list">'+people.map((_,i)=>link(i)).join('')+'</div>'
+html='<nav>'+homeLink+'　/　'+characterLink+'</nav><section class="hero"><small>Раздел 02　 /　 Персонажи</small><h1 id="staff">Персонал отеля</h1><p>Гостиница «Иштар»　 ·　 Личные дела</p></section><div class="staffIndex">'+people.map((_,i)=>staffEntry(i)).join('')+'</div>'
 }else{
 const [slug,name,role,contact,...paras]=people[id],scenes=archive[id],count=scenes.flatMap(s=>s.lines).filter(l=>l[0]==='speech').length
 document.title=name+' · Ishtar Wiki'
-html=crumbs+'<div class="grid"><aside><small>Личные дела</small>'+people.map((p,i)=>'<a class="'+(id===i?'on':'')+'" href="'+href(i)+'">'+num(i+1)+'　'+p[1]+'</a>').join('')+'<hr><a href="#bio">Функция</a><a href="#traits">Характер</a><a href="#lines">'+(count?'Реплики':'Визиты')+' ↓</a></aside><article><div class="sheet" id="bio"><div class="seal">'+icon(id)+'</div><small>Личное дело　№ '+num(id+1)+'</small><h1>'+name+'</h1><div class="meta">'+role+'　 /　 '+(id===3?'Женщина':'Мужчина')+'　 /　 '+contact+'</div>'+paras.map((t,j)=>(j===1?'<h2 id="traits">Характер</h2>':'<h2>Функция</h2>')+'<p>'+t+'</p>').join('')+'</div><section id="lines"><a class="back" href="materials.html#'+slug+'">Модель, текстура и видео →</a><h2>'+(count?'Реплики':'Визиты Клерка')+'</h2><p>'+(count?(id===0?'Сначала идут 20 ночных инструктажей, затем звонки по событиям, записки и финалы. ':'')+(id<3?'Реплики лифтёра выделены зелёным.':''):'Реплики пока не написаны.')+'</p><div class="tools"><select aria-label="Перейти к сцене"><option value="">К сцене…</option>'+scenes.map((s,i)=>'<option value="s'+i+'">'+s.title+'</option>').join('')+'</select><button id="toggle">Развернуть всё</button></div>'+scenes.map((s,i)=>'<details id="s'+i+'" '+(i===0||scenes.length<=3?'open':'')+'><summary>'+s.title+'<small>'+s.tag+'</small></summary><div class="dialog">'+s.lines.map(([k,t],j)=>'<p class="'+k+'" id="s'+i+'l'+j+'">'+(k==='player'?'<small>Лифтёр　</small>':'')+esc(t)+'</p>').join('')+'</div></details>').join('')+'</section><a class="back" href="staff.html">← Все работники</a></article></div>'
+html=crumbs+'<div class="grid"><aside><small>Личные дела</small>'+people.map((p,i)=>'<a class="'+(id===i?'on':'')+'" href="'+href(i)+'">'+num(i+1)+'　'+p[1]+'</a>').join('')+'<hr><a href="#bio">Функция</a><a href="#traits">Характер</a><a href="#appearance">Внешний вид и видео</a><a href="#lines">'+(count?'Реплики':'Визиты')+' ↓</a></aside><article><div class="sheet" id="bio"><div class="seal">'+icon(id)+'</div><small>Личное дело　№ '+num(id+1)+'</small><h1>'+name+'</h1><div class="meta">'+role+'　 /　 '+(id===3?'Женщина':'Мужчина')+'　 /　 '+contact+'</div>'+paras.map((t,j)=>(j===1?'<h2 id="traits">Характер</h2>':'<h2>Функция</h2>')+'<p>'+t+'</p>').join('')+'</div><section id="appearance">'+staffMedia(id)+'<a class="back" href="materials.html#'+slug+'">Текстура лица и материалы →</a></section><section id="lines"><h2>'+(count?'Реплики':'Визиты Клерка')+'</h2><p>'+(count?(id===0?'Сначала идут 20 ночных инструктажей, затем звонки по событиям, записки и финалы. ':'')+(id<3?'Реплики лифтёра выделены зелёным.':''):'Реплики пока не написаны.')+'</p><div class="tools"><select aria-label="Перейти к сцене"><option value="">К сцене…</option>'+scenes.map((s,i)=>'<option value="s'+i+'">'+s.title+'</option>').join('')+'</select><button id="toggle">Развернуть всё</button></div>'+scenes.map((s,i)=>'<details id="s'+i+'" '+(i===0||scenes.length<=3?'open':'')+'><summary>'+s.title+'<small>'+s.tag+'</small></summary><div class="dialog">'+s.lines.map(([k,t],j)=>'<p class="'+k+'" id="s'+i+'l'+j+'">'+(k==='player'?'<small>Лифтёр　</small>':'')+esc(t)+'</p>').join('')+'</div></details>').join('')+'</section><a class="back" href="staff.html">← Персонал отеля</a></article></div>'
 }
 document.body.innerHTML=header+'<main>'+html+'<footer><small>Hotel Ishtar　 /　 The Elevator</small><small>Для служебного пользования</small></footer></main><dialog><form method="dialog"><input type="search" placeholder="Имя, должность или реплика" aria-label="Поиск"><button aria-label="Закрыть">×</button></form><div id="results"></div></dialog>'
 const $=s=>document.querySelector(s),box=$('dialog'),input=$('input'),results=$('#results')
@@ -136,7 +144,7 @@ if(id>=0){
  document.fonts.ready.then(reveal)
 }
 
-if(isMaterials||isAbout){
+if(document.querySelector('.zoom')){
  const viewer=document.createElement('dialog')
  viewer.className='viewer'
  viewer.innerHTML='<form method="dialog"><small></small><a download>Скачать ↓</a><button aria-label="Закрыть">×</button></form><img>'
@@ -159,11 +167,11 @@ if(isMaterials||isAbout){
    if(isAbout&&innerWidth<=800)demo.scrollIntoView({block:'center'});demo.currentTime=Number(btn.dataset.time)
    demo.play().catch(()=>{})
  })
- demo.ontimeupdate=()=>{
+ if(demo)demo.ontimeupdate=()=>{
    const active=chapterButtons.filter(btn=>Number(btn.dataset.time)<=demo.currentTime).pop()
    chapterButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===active)))
  }
  const clips=[...document.querySelectorAll('video')]
  clips.forEach(v=>v.onplay=()=>clips.forEach(x=>{if(x!==v)x.pause()}))
- document.fonts.ready.then(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView())
+ if(id<0)document.fonts.ready.then(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView())
 }
