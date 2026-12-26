@@ -39,7 +39,7 @@ function guestGallery(){
 }
 function materialPage(){
  const tabs=people.map(([slug,name],i)=>'<a href="#'+slug+'">'+(i===0?'Сафонов':name)+'</a>').join('')
- return '<nav>'+homeLink+'　/　Материалы</nav><section class="mediaIntro"><small>Раздел 02　 /　 Персонажи</small><h1>Материалы</h1></section><div class="jump">'+tabs+'<a href="#instruments">Инструменты ↓</a><a href="#guests">Постояльцы ↓</a></div>'+people.map(([slug,name],i)=>{
+ return '<nav>'+homeLink+'　/　Материалы</nav><section class="mediaIntro"><small>Раздел 03　 /　 Персонажи</small><h1>Материалы</h1></section><div class="jump">'+tabs+'<a href="#instruments">Инструменты ↓</a><a href="#guests">Постояльцы ↓</a></div>'+people.map(([slug,name],i)=>{
  const file='media/'+slug
  const pic=(url,caption,cls)=>'<figure class="'+cls+'"><a href="'+url+'" class="zoom" aria-label="Увеличить · '+name+' · '+caption+'"><img src="'+url+'" alt="'+name+' · '+caption+'"><b>⤢</b></a><figcaption>'+caption+'</figcaption></figure>'
  return '<section class="material" id="'+slug+'"><div class="mediaTitle"><small>'+num(i+1)+'</small><h2>'+name+'</h2><a href="'+href(i)+'">Личное дело →</a></div><div class="gallery">'+pic(file+'.jpg','3D-модель','model')+pic(file+'-face.png','Текстура лица','face')+'<figure class="clip"><video controls playsinline preload="none" aria-label="'+materialScenes[i]+'" poster="'+file+'-still.jpg" src="'+file+'.webm"></video><figcaption>'+materialScenes[i]+'</figcaption></figure></div></section>'
@@ -77,7 +77,7 @@ function aboutGuide(){
 }
 function aboutPage(){
  return '<nav>'+homeLink+'　/　Об игре</nav>'+
- '<section class="hero"><small>Раздел 03　 /　 Hotel Ishtar</small><h1>Об игре</h1><p>The Elevator</p></section>'+
+ '<section class="hero"><small>Раздел 01　 /　 Hotel Ishtar</small><h1>Об игре</h1><p>The Elevator</p></section>'+
  '<div class="jump" id="top"><a href="#intro">Кратко об игре</a><a href="#signs">Поиск примет</a><a href="#checks">Инструменты</a><a href="#books">Справочник</a><a href="#register">Журнал</a></div><article class="sheet overview" id="intro"><h2>О чём игра</h2>'+
  '<p>Вы — ночной лифтёр гостиницы «Иштар». За двадцать смен вам предстоит разобраться, кого можно поселить в отеле, кому отказать и что случилось с предыдущим лифтёром. По документам он до сих пор работает. Причём в двух кабинах одновременно.</p>'+
  '<h2>Сеттинг</h2><p>Старая гостиница, где люди соседствуют с вампирами, оборотнями и призраками. Почти всю игру вы проводите в тесной кабине. Новости отеля узнаёте из звонков управляющего, служебных записок и разговоров с гостями.</p>'+
@@ -85,16 +85,16 @@ function aboutPage(){
  '<li>Осмотрите гостя, задайте вопросы и проверьте свои догадки приборами. Число проверок ограничено. Если перестараться, гость может разнести стенд.</li>'+
  '<li>Сверьтесь с журналом и выберите этаж. Правила заселения меняются каждую ночь. Ошибка может стоить постояльцу жизни, а вам — пальца.</li>'+
  '<li>Между заселениями чините приборы, собирайте вещи в чемодан и восстанавливайте по памяти расселение гостей для ночного аудита.</li></ul>'+
- '<h2>Атмосфера</h2><p>Камерный хоррор с чёрным юмором. Гудит лампа, щёлкают кнопки, за дверями кто-то ждёт. Управляющий буднично объясняет, когда отрастёт палец, и тут же просит придержать номер для электрика.</p></article>'+aboutGuide()
+ '<h2>Атмосфера</h2><p>Бытовая мистика с чёрным юмором, житейской философией и рефлексией на тему жизни и смерти.</p></article>'+aboutGuide()
 }
 if(location.pathname.endsWith('/about.html')){html=aboutPage()}else if(isMaterials){html=materialPage()}else if(id<0&&!location.pathname.endsWith('/staff.html')){
  if(location.pathname.endsWith('/characters.html')){
- html='<nav>'+homeLink+'　/　Персонажи</nav><section class="hero"><small>Раздел 01</small><h1>Персонажи</h1><p>Группы персонажей</p></section>'+directory('staff.html','Работники отеля',people.length+' личных дел',paths[5])
+ html='<nav>'+homeLink+'　/　Персонажи</nav><section class="hero"><small>Раздел 02</small><h1>Персонажи</h1><p>Группы персонажей</p></section>'+directory('staff.html','Работники отеля',people.length+' личных дел',paths[5])
  }else{
- html='<section class="hero"><small>Библия игры</small><h1>Hotel Ishtar</h1><p>The Elevator</p></section><h2>Разделы</h2>'+directory('characters.html','Персонажи','Работники отеля','M20 5a6 6 0 1 0 .01 0M8 34v-5a12 10 0 0 1 24 0v5zM10 9a5 5 0 0 0 0 10M30 9a5 5 0 0 1 0 10M10 21q-8 0-8 10h6M30 21q8 0 8 10h-6')+directory('materials.html','Материалы','Модели, текстуры и видео','M4 7h32v26H4z M4 26l10-10 8 8 5-5 9 9 M26 11a3 3 0 1 0 .01 0','02')+directory('about.html','Об игре','Сюжет, механики и атмосфера','M5 7q8-3 15 2 7-5 15-2v26q-8-3-15 1-7-4-15-1z M20 9v25 M9 13h7M9 18h7M24 13h7M24 18h7','03')
+ html='<section class="hero"><small>Библия игры</small><h1>Hotel Ishtar</h1><p>The Elevator</p></section><h2>Разделы</h2>'+directory('about.html','Об игре','Сюжет, механики и атмосфера','M5 7q8-3 15 2 7-5 15-2v26q-8-3-15 1-7-4-15-1z M20 9v25 M9 13h7M9 18h7M24 13h7M24 18h7','01')+directory('characters.html','Персонажи','Работники отеля','M20 5a6 6 0 1 0 .01 0M8 34v-5a12 10 0 0 1 24 0v5zM10 9a5 5 0 0 0 0 10M30 9a5 5 0 0 1 0 10M10 21q-8 0-8 10h6M30 21q8 0 8 10h-6','02')+directory('materials.html','Материалы','Модели, текстуры и видео','M4 7h32v26H4z M4 26l10-10 8 8 5-5 9 9 M26 11a3 3 0 1 0 .01 0','03')
  }
 }else if(id<0){
-html='<nav>'+homeLink+'　/　'+characterLink+'</nav><section class="hero"><small>Раздел 01　 /　 Персонажи</small><h1 id="staff">Работники отеля</h1><p>Гостиница «Иштар»　 ·　 Личные дела</p></section><div class="list">'+people.map((_,i)=>link(i)).join('')+'</div>'
+html='<nav>'+homeLink+'　/　'+characterLink+'</nav><section class="hero"><small>Раздел 02　 /　 Персонажи</small><h1 id="staff">Работники отеля</h1><p>Гостиница «Иштар»　 ·　 Личные дела</p></section><div class="list">'+people.map((_,i)=>link(i)).join('')+'</div>'
 }else{
 const [slug,name,role,contact,...paras]=people[id],scenes=archive[id],count=scenes.flatMap(s=>s.lines).filter(l=>l[0]==='speech').length
 document.title=name+' · Ishtar Wiki'
