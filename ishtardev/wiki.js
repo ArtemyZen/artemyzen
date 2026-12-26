@@ -23,7 +23,7 @@ function staffMedia(i){
 }
 function staffEntry(i){
  const [slug,name,role]=people[i]
- return '<section class="staffEntry"><a href="'+href(i)+'"><small>'+num(i+1)+'　/　'+role+'</small><strong>'+name+' →</strong></a>'+staffMedia(i)+'</section>'
+ return '<a class="staffEntry" href="'+href(i)+'"><small>'+num(i+1)+'</small><strong>'+name+'</strong><span>'+role+'</span><b>→</b></a>'
 }
 const header='<header><div><a class="brand" href="index.html"><i>И</i> ISHTAR WIKI</a><small>Внутренний архив</small><button id="find">⌕　Поиск по архиву <kbd>/</kbd></button></div></header>'
 const homeLink='<a href="index.html">Главная</a>'
@@ -38,6 +38,10 @@ function instrumentVideos(){
  const marks=['Зеркало','Микрофон','УФ-фонарь','Реагент','Радио','Терминал'].map((title,i)=>'<button type="button" data-time="'+([0,75,134,189,244,299][i]/16)+'">'+title+'</button>').join('')
  return '<section id="instruments" class="material"><div class="mediaTitle"><h2>Инструменты</h2></div><div class="instrumentVideos">'+player('damage','Гость ломает стенд с приборами')+'</figure>'+player('inspection','Лифтёр проверяет постояльцев')+'<div class="chapters">'+marks+'</div></figure></div></section>'
 }
+function facialMarks(){
+ const examples=['Клыки','Красные глаза','Пластырь на щеке','Синие вены у глаз','Три царапины','Знак на лбу']
+ return '<section class="material" id="face-marks"><div class="mediaTitle"><h2>Приметы на лице</h2></div><div class="markGrid">'+examples.map((label,i)=>screenshot('mark-'+i,label,'')).join('')+'</div></section>'
+}
 function guestGallery(){
  const items=window.guests.map((name,i)=>{
  const url='media/guests/'+(i+1)+'.webp'
@@ -47,11 +51,11 @@ function guestGallery(){
 }
 function materialPage(){
  const tabs=people.map(([slug,name],i)=>'<a href="#'+slug+'">'+(i===0?'Сафонов':name)+'</a>').join('')
- return '<nav>'+homeLink+'　/　Материалы</nav><section class="mediaIntro"><small>Раздел 03　 /　 Персонажи</small><h1>Материалы</h1></section><div class="jump">'+tabs+'<a href="#instruments">Инструменты ↓</a><a href="#guests">Постояльцы ↓</a></div>'+people.map(([slug,name],i)=>{
+ return '<nav>'+homeLink+'　/　Материалы</nav><section class="mediaIntro"><small>Раздел 03　 /　 Персонажи</small><h1>Материалы</h1></section><div class="jump">'+tabs+'<a href="#face-marks">Приметы на лице ↓</a><a href="#instruments">Инструменты ↓</a><a href="#guests">Постояльцы ↓</a></div>'+people.map(([slug,name],i)=>{
  const file='media/'+slug
  const pic=(url,caption,cls)=>'<figure class="'+cls+'"><a href="'+url+'" class="zoom" aria-label="Увеличить · '+name+' · '+caption+'"><img src="'+url+'" alt="'+name+' · '+caption+'"><b>⤢</b></a><figcaption>'+caption+'</figcaption></figure>'
  return '<section class="material" id="'+slug+'"><div class="mediaTitle"><small>'+num(i+1)+'</small><h2>'+name+'</h2><a href="'+href(i)+'">Личное дело →</a></div><div class="gallery">'+pic(file+'.jpg','3D-модель','model')+pic(file+'-face.png','Текстура лица','face')+'<figure class="clip"><video controls playsinline preload="none" aria-label="'+materialScenes[i]+'" poster="'+file+'-still.jpg" src="'+file+'.webm"></video><figcaption>'+materialScenes[i]+'</figcaption></figure></div></section>'
- }).join('')+instrumentVideos()+guestGallery()+'<a class="back" href="#">↑ К началу</a>'
+ }).join('')+facialMarks()+instrumentVideos()+guestGallery()+'<a class="back" href="#">↑ К началу</a>'
 }
 const isAbout=location.pathname.endsWith('/about.html')
 function screenshot(key,title,description){
