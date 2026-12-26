@@ -1,1 +1,18 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer"><base href="/ishtardev/"><script>if(location.protocol==="file:")document.querySelector("base").remove()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ishtar Wiki · Библия игры</title><link rel="stylesheet" href="style.css"><body><script src="lines.js"></script><script src="wiki.js"></script></body></html>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ishtar Wiki · Библия игры</title><body><script>
+const prefix=location.pathname==='/ishtardev'?'/ishtardev/':'./'
+const sheet=document.createElement('link')
+sheet.rel='stylesheet'
+sheet.href=prefix+'style.css'
+document.head.append(sheet)
+if(prefix!=='./'){
+ const base=document.createElement('base')
+ base.href=prefix
+ document.head.prepend(base)
+}
+for(const file of ['lines.js','wiki.js']){
+ const script=document.createElement('script')
+ script.async=false
+ script.src=file
+ document.head.append(script)
+}
+</script></body></html>
