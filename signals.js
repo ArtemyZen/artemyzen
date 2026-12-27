@@ -68,6 +68,7 @@
       let typingTimer = null;
       let hideMessageTimer = null;
       let foundSignalLog = [];
+      let activeFragment = '';
 
       function resizeGame() {
         const rect = screen.getBoundingClientRect();
@@ -188,10 +189,12 @@
 
       function showSignalFragment() {
         if (!messageEl) return;
-        const fragment = signalFragments[signalFragmentIndex] || 'Further transmission data is damaged and repeats itself.';
+        const sourceFragment = signalFragments[signalFragmentIndex] || 'Further transmission data is damaged and repeats itself.';
+        activeFragment = sourceFragment;
+        const fragment = window.siteI18n?.t(sourceFragment) || sourceFragment;
         signalFragmentIndex += 1;
-        const prefix = 'Transmission received: ';
-        addSignalLogEntry(fragment);
+        const prefix = window.siteI18n?.t('Transmission received: ') || 'Transmission received: ';
+        addSignalLogEntry(sourceFragment);
         let index = 0;
         clearTimeout(typingTimer);
         clearTimeout(hideMessageTimer);
@@ -218,6 +221,11 @@
       function addSignalLogEntry(fragment) {
         if (!signalLogEl) return;
         foundSignalLog.push(fragment);
+        renderSignalLog();
+      }
+
+      function renderSignalLog() {
+        if (!signalLogEl) return;
         signalLogEl.innerHTML = '';
 
         foundSignalLog.forEach((item, index) => {
@@ -228,7 +236,7 @@
           label.textContent = `Message ${String(index + 1).padStart(2, '0')}: `;
 
           entry.appendChild(label);
-          entry.appendChild(document.createTextNode(item));
+          entry.appendChild(document.createTextNode(window.siteI18n?.t(item) || item));
           signalLogEl.appendChild(entry);
         });
 
@@ -237,6 +245,7 @@
 
       function resetSignalLog() {
         foundSignalLog = [];
+        activeFragment = '';
         if (!signalLogEl) return;
         signalLogEl.innerHTML = '<div class="signal-log-empty">No transmissions received yet.</div>';
       }
@@ -244,6 +253,18 @@
       function totalUpgradeLevels() {
         return upgradeOrder.reduce((sum, name) => sum + upgrades[name], 0);
       }
+
+      window.addEventListener('site-language-change', () => {
+        updateUI();
+        if (foundSignalLog.length) renderSignalLog();
+        if (activeFragment && messageEl.classList.contains('active')) {
+          clearTimeout(typingTimer);
+          clearTimeout(hideMessageTimer);
+          const translate = window.siteI18n?.t || (text => text);
+          messageEl.textContent = translate('Transmission received: ') + translate(activeFragment);
+          hideMessageTimer = setTimeout(() => messageEl.classList.remove('active'), 5000);
+        }
+      });
 
       function upgradeProgressRatio() {
         const total = totalUpgradeLevels();

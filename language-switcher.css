@@ -1,0 +1,8 @@
+.language-switcher{display:flex;align-items:center;gap:4px;margin-left:18px;font:12px/1.5 'Space Grotesk',sans-serif}
+.language-switcher button{font:inherit;letter-spacing:.06em;color:var(--muted);background:none;border:0;border-bottom:1px solid transparent;padding:7px 8px;cursor:pointer;min-height:36px}
+.language-switcher button[aria-pressed=true]{color:var(--text);border-bottom-color:var(--accent)}
+.language-switcher button:hover{color:var(--text)}
+.language-switcher button:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+html[lang=sr-Latn] .selected-exhibition-lockup p{font-size:1.4cqw}
+@media(max-width:600px){.site-header .header-inner{gap:8px}.language-switcher{margin-left:4px;gap:0;font-size:11px}.language-switcher button{padding-inline:6px}.site-header .header-contact{padding-left:0;font-size:9px}.site-header .site-brand{gap:6px}.site-header .site-brand span{letter-spacing:.5px}}
+@media(max-width:360px){.site-header .header-inner{flex-wrap:wrap;padding-block:8px}.language-switcher{margin-left:auto}.site-header .header-contact{order:3;flex-basis:100%;text-align:right;margin:0;min-height:24px}}
